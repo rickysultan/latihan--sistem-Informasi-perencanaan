@@ -1,0 +1,82 @@
+/* =====================================================================
+   PENGATURAN UKURAN KOTAK NOMOR SOAL (EDIT DI SINI)
+   Tampilan HP (layar <= 640px):
+   --num-size-mobile : lebar & tinggi tiap kotak nomor (makin kecil = makin banyak per baris)
+   --num-font-mobile : ukuran angka di dalam kotak
+   --num-gap-mobile  : jarak antar kotak
+   ===================================================================== */
+:root{
+  --num-size-mobile: 30px;
+  --num-font-mobile: 0.8rem;
+  --num-gap-mobile: 4px;
+}
+
+  :root{
+    --bg:#eef2f6; --card:#ffffff; --text:#1c2733; --muted:#5d6b7a; --line:#d3dbe4;
+    --primary:#1f5fbf; --primary-text:#ffffff; --ok:#1e9e55; --ok-bg:#e4f6ec; --bad:#d93a3a; --bad-bg:#fdeaea;
+    --done:#cfe0f8;
+    box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#121820; --card:#1b2430; --text:#e6edf5; --muted:#9aa8b8; --line:#33414f;
+      --primary:#5b9bf0; --primary-text:#0d1620; --ok:#3fcf82; --ok-bg:#16382a; --bad:#f06565; --bad-bg:#3d1c1e; --done:#27405f;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#121820; --card:#1b2430; --text:#e6edf5; --muted:#9aa8b8; --line:#33414f;
+    --primary:#5b9bf0; --primary-text:#0d1620; --ok:#3fcf82; --ok-bg:#16382a; --bad:#f06565; --bad-bg:#3d1c1e; --done:#27405f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:20px 16px}
+  h1{font-size:1.4rem;margin:0 0 16px}
+  .page{display:none}.page.active{display:block}
+
+  /* Tata letak: sidebar kiri + konten */
+  .layout{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .box h2{font-size:.95rem;margin:0 0 10px;color:var(--muted);font-weight:600}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .num{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:6px;padding:8px 0;font-size:.95rem;cursor:pointer}
+  .num.answered{background:var(--done)}
+  .num.current{outline:2px solid var(--primary);font-weight:700}
+  .num.ok{background:var(--ok-bg);border-color:var(--ok)}
+  .num.bad{background:var(--bad-bg);border-color:var(--bad)}
+  .q-no{color:var(--muted);font-size:.9rem;margin-bottom:6px}
+  .q-text{font-size:1.1rem;margin:0 0 16px;max-width:70ch}
+  .opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer}
+  .opt input{width:18px;height:18px;margin:0;accent-color:var(--primary)}
+  .opt.ok{background:var(--ok-bg);border-color:var(--ok)}
+  .opt.bad{background:var(--bad-bg);border-color:var(--bad)}
+  .opt.ok input{accent-color:var(--ok)} .opt.bad input{accent-color:var(--bad)}
+  .opt.review{cursor:default}
+  .tag{margin-left:auto;font-size:.8rem;color:var(--muted)}
+  .actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+  button.btn{background:var(--primary);color:var(--primary-text);border:0;border-radius:8px;padding:10px 18px;font-size:1rem;cursor:pointer}
+  button.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  button.btn:disabled{opacity:.4;cursor:not-allowed}
+  button:focus-visible,.opt:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+
+  /* Halaman hasil */
+  .result{text-align:center;padding:40px 16px}
+  .score{font-size:3.4rem;font-weight:700;margin:8px 0}
+  .result p{color:var(--muted);margin:4px 0}
+  .result .btn{margin:6px 4px}
+
+  @media (max-width:640px){
+    .layout{grid-template-columns:1fr}
+    .nums{grid-template-columns:repeat(auto-fill,var(--num-size-mobile));gap:var(--num-gap-mobile);max-height:40vh}
+    .num{width:var(--num-size-mobile);height:var(--num-size-mobile);padding:0;font-size:var(--num-font-mobile);border-radius:5px}
+  }
+
+/* Header sidebar + tombol sembunyikan/tampilkan nomor */
+.nav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.nav-head h2{margin:0}
+.toggle-nav{background:transparent;color:var(--primary);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:.8rem;cursor:pointer}
+.nums{max-height:70vh;overflow:auto}
+.nums.hidden{display:none}
+@media (max-width:640px){.nums{max-height:40vh}}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Latihan Soal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1 id="judul">Latihan Soal</h1>
+
+  <!-- HALAMAN 1: Mengerjakan soal -->
+  <section id="page1" class="page active">
+    <div class="layout">
+      <aside class="box"><div class="nav-head"><h2>Nomor soal</h2><button class="toggle-nav" type="button">Sembunyikan</button></div><div class="nums" id="nav1"></div></aside>
+      <main class="box">
+        <div class="q-no" id="qNo"></div>
+        <p class="q-text" id="qText"></p>
+        <div id="opts"></div>
+        <div class="actions">
+          <button class="btn ghost" id="prev">Sebelumnya</button>
+          <button class="btn" id="next">Selanjutnya</button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- HALAMAN 2: Hasil -->
+  <section id="page2" class="page">
+    <div class="box result">
+      <p>Jawaban benar</p>
+      <div class="score" id="score"></div>
+      <p id="detail"></p>
+      <button class="btn" id="toReview">Lihat pembahasan</button>
+      <button class="btn ghost" id="retry">Ulangi kuis</button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 3: Pembahasan -->
+  <section id="page3" class="page">
+    <div class="layout">
+      <aside class="box"><div class="nav-head"><h2>Nomor soal</h2><button class="toggle-nav" type="button">Sembunyikan</button></div><div class="nums" id="nav3"></div></aside>
+      <main class="box">
+        <div class="q-no" id="rNo"></div>
+        <p class="q-text" id="rText"></p>
+        <div id="rOpts"></div>
+        <p class="q-no" id="rInfo"></p>
+        <div class="actions">
+          <button class="btn ghost" id="rPrev">Sebelumnya</button>
+          <button class="btn" id="rNext">Selanjutnya</button>
+        </div>
+        <div class="actions"><button class="btn ghost" id="toResult">Kembali ke hasil</button><button class="btn" id="retry2">Ulangi kuis</button></div>
+      </main>
+    </div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
